@@ -25,22 +25,36 @@
 }
 
 :root {
-  --background: 210 20% 98%;
-  --foreground: 215 25% 15%;
-  --border: 215 20% 88%;
-  --input: 215 20% 88%;
-  --ring: 221 83% 53%;
+  --background: 340 60% 99%;
+  --foreground: 340 40% 10%;
+  --border: 340 40% 88%;
+  --input: 340 40% 88%;
+  --ring: 337 74% 43%;
   --card: 0 0% 100%;
-  --card-foreground: 215 25% 15%;
-  --muted: 210 20% 96%;
-  --muted-foreground: 215 15% 45%;
-  --primary: 221 83% 53%;
+  --card-foreground: 340 40% 10%;
+  --muted: 340 30% 96%;
+  --muted-foreground: 340 20% 50%;
+  --primary: 337 74% 43%;
   --primary-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: 'Playfair Display', Georgia, serif;
-  --radius: 0.75rem;
+  --radius: 1rem;
+
+  /* Rose design tokens */
+  --rose:      #c2185b;
+  --rose-l:    #f8bbd9;
+  --rose-b:    #fce4ec;
+  --rose-g:    linear-gradient(135deg, #c2185b, #e91e8c);
+  --purple:    #7b1fa2;
+  --purple-l:  #e1bee7;
+  --ink:       #1a0a14;
+  --ink2:      #5d3a4a;
+  --ink3:      #9e7a8a;
+  --paper:     #fff8fa;
+  --shadow-rose: 0 4px 20px rgba(194,24,91,0.08);
+  --shadow-rose-lg: 0 10px 40px rgba(194,24,91,0.15);
 }
 
 @layer base {
@@ -48,28 +62,93 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     overflow-x: hidden;
+    background-color: #fff8fa;
   }
+
+  ::selection {
+    background: #f8bbd9;
+    color: #1a0a14;
+  }
+
   ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: #f1f5f9; }
-  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+  ::-webkit-scrollbar-track { background: #fce4ec; }
+  ::-webkit-scrollbar-thumb { background: #f8bbd9; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #c2185b; }
 }
 
 @layer utilities {
   .font-serif { font-family: var(--app-font-serif); }
 
+  /* Skill bar */
   .skill-bar-fill {
     transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  /* Fade in up */
   @keyframes fade-in-up {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
-  .animate-fade-in { animation: fade-in-up 0.35s ease both; }
+  .animate-fade-in { animation: fade-in-up 0.4s cubic-bezier(.22,1,.36,1) both; }
 
+  /* Count up */
   @keyframes count-up {
     from { opacity: 0; }
-    to { opacity: 1; }
+    to   { opacity: 1; }
+  }
+
+  /* Pulse ring for avatar */
+  @keyframes pulse-ring {
+    0%   { transform: scale(1);   opacity: 0.6; }
+    70%  { transform: scale(1.15); opacity: 0; }
+    100% { transform: scale(1.15); opacity: 0; }
+  }
+  .animate-pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(.22,1,.36,1) infinite;
+  }
+
+  /* Badge pulse border */
+  @keyframes badge-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(194,24,91,0.4); }
+    50%       { box-shadow: 0 0 0 6px rgba(194,24,91,0); }
+  }
+  .animate-badge-pulse {
+    animation: badge-pulse 2s ease infinite;
+  }
+
+  /* Shimmer for admin bar border */
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  .shimmer-border {
+    background: linear-gradient(90deg, #c2185b, #e91e8c, #c2185b);
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* Slide up fade for toasts */
+  @keyframes slide-up-fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-slide-up { animation: slide-up-fade 0.3s ease both; }
+
+  /* Rose gradient text */
+  .text-rose-gradient {
+    background: linear-gradient(135deg, #c2185b, #e91e8c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Rose card hover */
+  .card-rose {
+    transition: transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card-rose:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(194,24,91,0.15);
+    border-color: #f8bbd9;
   }
 }

@@ -54,36 +54,71 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
     <>
       <aside
         className={cn(
-          "fixed top-0 left-0 bottom-0 flex flex-col z-50 bg-white border-r border-slate-200 transition-all duration-300 shadow-sm",
+          "fixed top-0 left-0 bottom-0 flex flex-col z-50 transition-all duration-300 overflow-hidden",
           collapsed ? "w-[68px]" : "w-[260px]"
         )}
+        style={{ background: "#1a0a14" }}
       >
+        {/* Decorative blurred rose circle */}
+        {!collapsed && (
+          <div
+            className="absolute top-0 right-0 w-40 h-40 rounded-full pointer-events-none"
+            style={{
+              background: "radial-gradient(circle, rgba(194,24,91,0.25) 0%, transparent 70%)",
+              filter: "blur(24px)",
+              transform: "translate(30%, -30%)",
+            }}
+          />
+        )}
+
         {/* Logo */}
         <div className={cn(
-          "flex items-center gap-3 border-b border-slate-100 h-[65px] flex-shrink-0 px-4",
+          "flex items-center gap-3 h-[65px] flex-shrink-0 px-4 relative z-10",
           collapsed ? "justify-center" : ""
-        )}>
-          <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center flex-shrink-0">
+        )} style={{ borderBottom: "1px solid rgba(194,24,91,0.2)" }}>
+          <div
+            className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+            style={{ background: "linear-gradient(135deg, #c2185b, #e91e8c)" }}
+          >
             <GraduationCap size={20} className="text-white" />
           </div>
           {!collapsed && (
             <div>
-              <span className="text-slate-900 font-semibold text-sm leading-tight block">Portfolio</span>
-              <span className="text-blue-600 text-xs font-medium">Salma</span>
+              <span className="text-white font-semibold text-sm leading-tight block">Portfolio</span>
+              <span className="text-xs font-medium" style={{ color: "#f8bbd9" }}>Salma</span>
             </div>
           )}
         </div>
 
         {/* Profile */}
         {!collapsed && (
-          <div className="px-4 py-5 border-b border-slate-100 flex flex-col items-center gap-3 flex-shrink-0 bg-slate-50/60">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-2xl font-serif select-none shadow-md">
-              S
+          <div
+            className="px-4 py-5 flex flex-col items-center gap-3 flex-shrink-0 relative z-10"
+            style={{ borderBottom: "1px solid rgba(194,24,91,0.2)" }}
+          >
+            {/* Avatar with pulse rings */}
+            <div className="relative">
+              {/* Outer pulse ring */}
+              <div
+                className="absolute inset-0 rounded-full animate-pulse-ring"
+                style={{ background: "rgba(194,24,91,0.3)", margin: "-8px" }}
+              />
+              {/* Inner ring */}
+              <div
+                className="absolute inset-0 rounded-full"
+                style={{ outline: "2px solid rgba(194,24,91,0.5)", outlineOffset: "4px" }}
+              />
+              <div
+                className="relative w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-2xl font-serif select-none"
+                style={{ background: "linear-gradient(135deg, #c2185b, #e91e8c)" }}
+              >
+                S
+              </div>
             </div>
             <div className="text-center">
-              <h2 className="text-slate-900 font-semibold text-sm">Salma</h2>
-              <p className="text-slate-500 text-xs leading-relaxed mt-0.5">Prof. Stagiaire · Informatique</p>
-              <p className="text-blue-600 text-xs flex items-center justify-center gap-1 mt-1 font-medium">
+              <h2 className="text-white font-serif italic text-sm font-semibold">Salma</h2>
+              <p className="text-xs leading-relaxed mt-0.5" style={{ color: "#9e7a8a" }}>Prof. Stagiaire · Informatique</p>
+              <p className="text-xs flex items-center justify-center gap-1 mt-1 font-medium" style={{ color: "#f8bbd9" }}>
                 <MapPin size={10} /> Rabat, Maroc
               </p>
             </div>
@@ -91,25 +126,40 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
         )}
 
         {/* Navigation */}
-        <nav className="flex-1 px-2 py-3 overflow-y-auto flex flex-col gap-0.5">
+        <nav className="flex-1 px-2 py-3 overflow-y-auto flex flex-col gap-0.5 relative z-10">
           {NAV.map(({ path, label, icon: Icon, badge }) => {
             const isActive = path === "/" ? location === "/" : location.startsWith(path);
             return (
               <Link key={path} href={path}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150",
+                  "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 relative group",
                   collapsed ? "justify-center" : "",
                   isActive
-                    ? "bg-blue-50 text-blue-600 font-semibold"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "font-semibold"
+                    : "hover:translate-x-1"
                 )}
+                style={isActive ? {
+                  background: "rgba(194,24,91,0.18)",
+                  color: "#f8bbd9",
+                  borderLeft: collapsed ? "none" : "3px solid #c2185b",
+                  paddingLeft: collapsed ? "12px" : "9px",
+                } : {
+                  color: "#9e7a8a",
+                }}
               >
-                <Icon size={17} className={cn("flex-shrink-0", isActive ? "text-blue-600" : "text-slate-400")} />
+                <Icon
+                  size={17}
+                  className="flex-shrink-0 transition-colors"
+                  style={{ color: isActive ? "#f8bbd9" : "#9e7a8a" }}
+                />
                 {!collapsed && (
                   <>
                     <span className="flex-1">{label}</span>
                     {badge && docs.length > 0 && (
-                      <span className="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">
+                      <span
+                        className="text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center text-white"
+                        style={{ background: "#c2185b" }}
+                      >
                         {docs.length}
                       </span>
                     )}
@@ -121,34 +171,52 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
         </nav>
 
         {/* Admin */}
-        <div className="px-2 py-2 border-t border-slate-100">
+        <div className="px-2 py-2 relative z-10" style={{ borderTop: "1px solid rgba(194,24,91,0.2)" }}>
           <button
             onClick={handleAdminClick}
             className={cn(
-              "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150",
+              "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200",
               collapsed ? "justify-center" : "",
-              isAdmin
-                ? "bg-blue-50 text-blue-600"
-                : "text-slate-500 hover:bg-slate-100 hover:text-slate-700"
             )}
+            style={isAdmin ? {
+              background: "rgba(194,24,91,0.18)",
+              color: "#f8bbd9",
+            } : {
+              color: "#9e7a8a",
+            }}
           >
-            {isAdmin ? <LockOpen size={17} className="flex-shrink-0 text-blue-600" /> : <Lock size={17} className="flex-shrink-0 text-slate-400" />}
+            {isAdmin
+              ? <LockOpen size={17} className="flex-shrink-0" style={{ color: "#f8bbd9" }} />
+              : <Lock size={17} className="flex-shrink-0" style={{ color: "#9e7a8a" }} />
+            }
             {!collapsed && <span>{isAdmin ? "Admin connecté" : "Administration"}</span>}
           </button>
         </div>
 
         {/* Footer */}
         {!collapsed && (
-          <div className="px-4 py-3 border-t border-slate-100 text-center bg-slate-50/60 flex-shrink-0">
-            <p className="text-slate-400 text-[10px] leading-relaxed">Lycée Hommane El Fetouaki</p>
-            <p className="text-slate-400 text-[10px]">CRMEF Rabat · 2025–2026</p>
+          <div
+            className="px-4 py-3 text-center flex-shrink-0 relative z-10"
+            style={{ borderTop: "1px solid rgba(194,24,91,0.2)" }}
+          >
+            <span
+              className="inline-block text-[10px] font-semibold px-3 py-1 rounded-full"
+              style={{ background: "rgba(194,24,91,0.2)", color: "#f8bbd9" }}
+            >
+              CRMEF Rabat · 2025–2026
+            </span>
           </div>
         )}
 
         {/* Collapse toggle */}
         <button
           onClick={onToggle}
-          className="absolute -right-3.5 top-20 w-7 h-7 bg-white border border-slate-200 rounded-full flex items-center justify-center text-slate-400 hover:text-blue-600 hover:border-blue-300 transition-colors shadow-sm text-xs"
+          className="absolute -right-3.5 top-20 w-7 h-7 rounded-full flex items-center justify-center text-xs shadow-lg transition-all duration-200 hover:scale-110 z-20"
+          style={{
+            background: "#c2185b",
+            color: "white",
+            border: "2px solid #1a0a14",
+          }}
         >
           {collapsed ? "›" : "‹"}
         </button>
@@ -164,11 +232,11 @@ function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen" style={{ background: "#fff8fa" }}>
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-black/40 z-40 md:hidden"
+          className="fixed inset-0 bg-black/60 z-40 md:hidden backdrop-blur-sm"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -187,11 +255,12 @@ function Layout() {
       </div>
 
       {/* Main content */}
-      <main className="flex-1 min-w-0 bg-slate-50">
+      <main className="flex-1 min-w-0" style={{ background: "#fff8fa" }}>
         {/* Mobile burger */}
         <button
           onClick={() => setMobileOpen(true)}
-          className="md:hidden fixed top-4 left-4 z-30 w-10 h-10 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-slate-600 shadow-sm"
+          className="md:hidden fixed top-4 left-4 z-30 w-10 h-10 rounded-xl flex items-center justify-center shadow-md text-white"
+          style={{ background: "#c2185b" }}
         >
           <Menu size={18} />
         </button>

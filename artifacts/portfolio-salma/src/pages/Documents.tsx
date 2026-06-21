@@ -3,22 +3,22 @@ import { useSearch } from "wouter";
 import { Search, ChevronDown, Eye, Download, Pencil, Trash2, Plus, Loader2, Folder, HardDrive, X, Cloud, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useDocuments, type Doc } from "@/hooks/useDocuments";
-import { useLocalDocs, type LocalDoc, formatFileSize, readFileAsDataUrl } from "@/hooks/useLocalDocs";
+import { useLocalDocs, type LocalDoc, formatFileSize } from "@/hooks/useLocalDocs";
 import { useAuth } from "@/hooks/useAuth";
 import DocViewerModal from "@/components/DocViewerModal";
 import DocFormModal from "@/components/DocFormModal";
 
-const CAT_META: Record<string, { label: string; icon: string; color: string; bg: string; border: string }> = {
-  fiches:      { label: "Fiches de Préparation",       icon: "📋", color: "text-blue-700",   bg: "bg-blue-50",   border: "border-blue-200" },
-  grilles:     { label: "Grilles d'Observation",        icon: "📊", color: "text-green-700",  bg: "bg-green-50",  border: "border-green-200" },
-  supports:    { label: "Supports de Cours",            icon: "📑", color: "text-indigo-700", bg: "bg-indigo-50", border: "border-indigo-200" },
-  rapport:     { label: "Rapport de Stage",             icon: "📝", color: "text-amber-700",  bg: "bg-amber-50",  border: "border-amber-200" },
-  pff:         { label: "Projet de Fin de Formation",   icon: "📄", color: "text-violet-700", bg: "bg-violet-50", border: "border-violet-200" },
-  productions: { label: "Autres Productions",           icon: "✨", color: "text-rose-700",   bg: "bg-rose-50",   border: "border-rose-200" },
+const CAT_META: Record<string, { label: string; icon: string }> = {
+  fiches:      { label: "Fiches de Préparation",       icon: "📋" },
+  grilles:     { label: "Grilles d'Observation",        icon: "📊" },
+  supports:    { label: "Supports de Cours",            icon: "📑" },
+  rapport:     { label: "Rapport de Stage",             icon: "📝" },
+  pff:         { label: "Projet de Fin de Formation",   icon: "📄" },
+  productions: { label: "Autres Productions",           icon: "✨" },
 };
 
 const TYPE_BADGE: Record<string, { label: string; cls: string }> = {
-  pdf: { label: "PDF", cls: "bg-red-50 text-red-700 border border-red-200" },
+  pdf: { label: "PDF", cls: "bg-rose-50 text-rose-700 border border-rose-200" },
   doc: { label: "DOC", cls: "bg-blue-50 text-blue-700 border border-blue-200" },
   ppt: { label: "PPT", cls: "bg-orange-50 text-orange-700 border border-orange-200" },
   img: { label: "IMG", cls: "bg-green-50 text-green-700 border border-green-200" },
@@ -64,15 +64,20 @@ function DocRow({ doc, isAdmin, onView, onEdit, onDeleteLocal, onDeleteApi, onPu
   const isPublishing = publishingId === (doc as LocalDoc).id;
 
   return (
-    <li className="flex items-center gap-3 px-5 py-3.5 border-b border-slate-100 last:border-0 hover:bg-slate-50/80 transition-colors group">
+    <li
+      className="flex items-center gap-3 px-5 py-3.5 border-b last:border-0 transition-colors group"
+      style={{ borderColor: "#f0d6e0" }}
+      onMouseEnter={e => (e.currentTarget.style.background = "#fff8fa")}
+      onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
+    >
       <span className={cn("text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md flex-shrink-0", badge.cls)}>
         {badge.label}
       </span>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-sm font-medium text-slate-800 truncate">{doc.name}</span>
+          <span className="text-sm font-medium truncate" style={{ color: "#1a0a14" }}>{doc.name}</span>
           {isLocal && (
-            <span className="inline-flex items-center gap-1 text-[9px] font-bold text-blue-600 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded-full flex-shrink-0">
+            <span className="inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0" style={{ color: "#c2185b", background: "#fce4ec", border: "1px solid #f8bbd9" }}>
               <HardDrive size={8} /> LOCAL
             </span>
           )}
@@ -83,18 +88,22 @@ function DocRow({ doc, isAdmin, onView, onEdit, onDeleteLocal, onDeleteApi, onPu
           )}
         </div>
         <div className="flex items-center gap-2 mt-0.5">
-          {doc.description && <span className="text-xs text-slate-400 truncate">{doc.description}</span>}
+          {doc.description && <span className="text-xs truncate" style={{ color: "#9e7a8a" }}>{doc.description}</span>}
           {isLocal && (doc as LocalDoc).fileSize > 0 && (
-            <span className="text-[10px] text-slate-400 flex-shrink-0">{formatFileSize((doc as LocalDoc).fileSize)}</span>
+            <span className="text-[10px] flex-shrink-0" style={{ color: "#9e7a8a" }}>{formatFileSize((doc as LocalDoc).fileSize)}</span>
           )}
         </div>
       </div>
-      <span className="text-xs text-slate-400 flex-shrink-0 hidden sm:block">{doc.date}</span>
+      <span className="text-xs flex-shrink-0 hidden sm:block" style={{ color: "#9e7a8a" }}>{doc.date}</span>
       <div className="flex gap-1.5 flex-shrink-0 opacity-70 group-hover:opacity-100 transition-opacity">
         {isLocal ? (
           <>
             <button onClick={() => onView(doc)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-200 transition-colors">
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors"
+              style={{ background: "#fce4ec", color: "#c2185b", border: "1px solid #f8bbd9" }}
+              onMouseEnter={e => { e.currentTarget.style.background = "#c2185b"; e.currentTarget.style.color = "white"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "#fce4ec"; e.currentTarget.style.color = "#c2185b"; }}
+            >
               <Eye size={11} /> Voir
             </button>
             <button onClick={() => downloadDoc(doc)}
@@ -122,7 +131,11 @@ function DocRow({ doc, isAdmin, onView, onEdit, onDeleteLocal, onDeleteApi, onPu
         ) : (
           <>
             <button onClick={() => onView(doc)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-200 transition-colors">
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors"
+              style={{ background: "#fce4ec", color: "#c2185b", border: "1px solid #f8bbd9" }}
+              onMouseEnter={e => { e.currentTarget.style.background = "#c2185b"; e.currentTarget.style.color = "white"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "#fce4ec"; e.currentTarget.style.color = "#c2185b"; }}
+            >
               <Eye size={11} /> Voir
             </button>
             <button onClick={() => downloadDoc(doc)}
@@ -223,48 +236,65 @@ export default function Documents() {
       {/* Header */}
       <div className="flex items-start justify-between mb-8">
         <div>
-          <h2 className="font-serif text-3xl font-bold text-slate-900 mb-1">Mes Documents</h2>
-          <p className="text-slate-500 flex items-center gap-3">
+          <h2 className="font-serif text-3xl font-bold mb-1" style={{ color: "#1a0a14" }}>✦ Mes Documents</h2>
+          <p className="flex items-center gap-3" style={{ color: "#9e7a8a" }}>
             Ressources pédagogiques produites durant le stage
             {localDocs.length > 0 && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-600 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ color: "#c2185b", background: "#fce4ec", border: "1px solid #f8bbd9" }}>
                 <HardDrive size={9} /> {localDocs.length} local{localDocs.length > 1 ? "aux" : ""}
               </span>
             )}
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="bg-blue-600 text-white text-sm font-bold px-3 py-1 rounded-full">{totalCount}</span>
-          <span className="text-slate-500 text-sm">document{totalCount > 1 ? "s" : ""}</span>
+          <span className="text-sm font-bold px-3 py-1 rounded-full text-white" style={{ background: "#c2185b" }}>{totalCount}</span>
+          <span className="text-sm" style={{ color: "#9e7a8a" }}>document{totalCount > 1 ? "s" : ""}</span>
         </div>
       </div>
 
       {/* Success toast */}
       {publishedId && (
-        <div className="flex items-center gap-3 bg-green-50 border border-green-200 rounded-xl px-5 py-3.5 mb-5 shadow-sm animate-fade-in">
-          <CheckCircle size={18} className="text-green-600 flex-shrink-0" />
-          <span className="text-sm font-medium text-green-800">Document publié sur le serveur avec succès — accessible via l'URL publique !</span>
+        <div className="flex items-center gap-3 rounded-xl px-5 py-3.5 mb-5 animate-slide-up" style={{ background: "#fce4ec", border: "1px solid #f8bbd9", borderLeft: "3px solid #c2185b" }}>
+          <CheckCircle size={18} style={{ color: "#c2185b", flexShrink: 0 }} />
+          <span className="text-sm font-medium" style={{ color: "#1a0a14" }}>Document publié sur le serveur avec succès — accessible via l'URL publique !</span>
         </div>
       )}
 
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-4">
-        <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-4 py-2.5 flex-1 w-full sm:w-auto shadow-sm">
-          <Search size={15} className="text-slate-400 flex-shrink-0" />
+        {/* Search pill */}
+        <div
+          className="flex items-center gap-2 rounded-full px-4 py-2.5 flex-1 w-full sm:w-auto bg-white"
+          style={{ border: "1px solid #f0d6e0", boxShadow: "0 2px 8px rgba(194,24,91,0.05)" }}
+        >
+          <Search size={15} style={{ color: "#c2185b", flexShrink: 0 }} />
           <input
             type="search" value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Rechercher un document…"
-            className="flex-1 text-sm outline-none bg-transparent placeholder:text-slate-400 text-slate-700"
+            className="flex-1 text-sm outline-none bg-transparent"
+            style={{ color: "#1a0a14" }}
+            onFocus={e => e.currentTarget.parentElement!.style.borderColor = "#c2185b"}
+            onBlur={e => e.currentTarget.parentElement!.style.borderColor = "#f0d6e0"}
           />
-          {search && <button onClick={() => setSearch("")} className="text-slate-400 hover:text-slate-600 flex-shrink-0"><X size={13} /></button>}
+          {search && <button onClick={() => setSearch("")} style={{ color: "#9e7a8a" }} className="hover:text-rose-600 flex-shrink-0"><X size={13} /></button>}
         </div>
+        {/* Filter pills */}
         <div className="flex flex-wrap gap-2">
           {FILTERS.map(({ key, label }) => (
-            <button key={key} onClick={() => setFilter(key)}
-              className={cn(
-                "px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all",
-                filter === key ? "bg-blue-600 text-white border-blue-600 shadow-sm" : "bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-600"
-              )}>
+            <button
+              key={key}
+              onClick={() => setFilter(key)}
+              className="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all hover:scale-105"
+              style={filter === key ? {
+                background: "linear-gradient(135deg, #c2185b, #e91e8c)",
+                color: "white",
+                boxShadow: "0 2px 8px rgba(194,24,91,0.3)",
+              } : {
+                background: "white",
+                color: "#9e7a8a",
+                border: "1px solid #f0d6e0",
+              }}
+            >
               {label}
             </button>
           ))}
@@ -272,17 +302,20 @@ export default function Documents() {
       </div>
 
       {/* Add button */}
-      <div className="flex justify-end mb-5">
-        <button
-          onClick={() => { setFormCat(undefined); setEditDoc(null); setFormOpen(true); }}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-colors shadow-sm"
-        >
-          <Plus size={14} /> Ajouter un document
-        </button>
-      </div>
+      {isAdmin && (
+        <div className="flex justify-end mb-5">
+          <button
+            onClick={() => { setFormCat(undefined); setEditDoc(null); setFormOpen(true); }}
+            className="inline-flex items-center gap-2 px-4 py-2 text-white text-sm font-semibold rounded-xl transition-all hover:scale-105 shadow-sm"
+            style={{ background: "linear-gradient(135deg, #c2185b, #e91e8c)" }}
+          >
+            <Plus size={14} /> Ajouter un document
+          </button>
+        </div>
+      )}
 
       {isLoading ? (
-        <div className="flex justify-center py-16"><Loader2 size={32} className="animate-spin text-blue-600" /></div>
+        <div className="flex justify-center py-16"><Loader2 size={32} className="animate-spin" style={{ color: "#c2185b" }} /></div>
       ) : (
         <div className="flex flex-col gap-4">
           {catKeys.map(cat => {
@@ -293,18 +326,39 @@ export default function Documents() {
             const isOpen = openCats[cat] ?? (filter !== "all" || search !== "");
 
             return (
-              <div key={cat} className={cn("bg-white border rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md", meta.border)}>
+              <div
+                key={cat}
+                className="bg-white rounded-2xl overflow-hidden transition-shadow hover:shadow-md"
+                style={{
+                  border: "1px solid #f0d6e0",
+                  boxShadow: "0 4px 20px rgba(194,24,91,0.05)",
+                }}
+              >
                 <div
-                  className="flex items-center gap-3.5 px-5 py-4 cursor-pointer hover:bg-slate-50 transition-colors select-none"
+                  className="flex items-center gap-3.5 px-5 py-4 cursor-pointer transition-colors select-none"
                   onClick={() => toggleCat(cat)}
+                  style={{}}
+                  onMouseEnter={e => (e.currentTarget.style.background = "#fff8fa")}
+                  onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
                 >
-                  <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center text-lg flex-shrink-0", meta.bg)}>
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0 relative"
+                    style={{ background: "#fce4ec" }}
+                  >
                     {meta.icon}
+                    {catDocs.length > 0 && (
+                      <span
+                        className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full text-[9px] font-bold flex items-center justify-center text-white"
+                        style={{ background: "#c2185b" }}
+                      >
+                        {catDocs.length}
+                      </span>
+                    )}
                   </div>
-                  <span className="flex-1 font-semibold text-sm text-slate-800">{meta.label}</span>
+                  <span className="flex-1 font-semibold text-sm" style={{ color: "#1a0a14" }}>{meta.label}</span>
                   <div className="flex items-center gap-2">
                     {localCount > 0 && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ color: "#c2185b", background: "#fce4ec", border: "1px solid #f8bbd9" }}>
                         <HardDrive size={9} /> {localCount}
                       </span>
                     )}
@@ -314,27 +368,29 @@ export default function Documents() {
                       </span>
                     )}
                   </div>
-                  <span className="text-xs text-slate-400 font-medium">{catDocs.length} fichier{catDocs.length !== 1 ? "s" : ""}</span>
+                  <span className="text-xs font-medium" style={{ color: "#9e7a8a" }}>{catDocs.length} fichier{catDocs.length !== 1 ? "s" : ""}</span>
                   {isAdmin && (
                     <button
                       onClick={e => { e.stopPropagation(); handleAdd(cat); }}
-                      className="inline-flex items-center gap-1 px-3 py-1 bg-blue-600 text-white text-xs font-bold rounded-lg hover:bg-blue-700 transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1 text-white text-xs font-bold rounded-lg transition-all hover:scale-105"
+                      style={{ background: "linear-gradient(135deg, #c2185b, #e91e8c)" }}
                     >
                       <Plus size={11} /> Ajouter
                     </button>
                   )}
-                  <ChevronDown size={16} className={cn("text-slate-400 transition-transform flex-shrink-0", isOpen && "rotate-180")} />
+                  <ChevronDown size={16} className={cn("transition-transform flex-shrink-0", isOpen && "rotate-180")} style={{ color: "#9e7a8a" }} />
                 </div>
 
                 {isOpen && (
-                  <div className="border-t border-slate-100">
+                  <div style={{ borderTop: "1px solid #f0d6e0" }}>
                     {catDocs.length === 0 ? (
-                      <div className="flex items-center gap-3 px-5 py-6 text-sm text-slate-400 italic">
-                        <Folder size={16} className="text-slate-300" />
+                      <div className="flex items-center gap-3 px-5 py-6 text-sm italic" style={{ color: "#9e7a8a" }}>
+                        <Folder size={16} style={{ color: "#f8bbd9" }} />
                         Aucun document dans cette catégorie.
                         <button
                           onClick={() => { setFormCat(cat); setEditDoc(null); setFormOpen(true); }}
-                          className="text-blue-600 text-xs font-semibold not-italic hover:underline ml-auto"
+                          className="text-xs font-semibold not-italic hover:underline ml-auto"
+                          style={{ color: "#c2185b" }}
                         >
                           + Ajouter
                         </button>

@@ -1,0 +1,287 @@
+Mon portfolio fonctionne mais le design est trop basique.
+Je veux un redesign COMPLET et moderne.
+
+Je suis une femme (Salma), donc le design doit être :
+- Élégant et féminin mais professionnel
+- Moderne avec des touches créatives
+- Pas enfantin, mais doux et sophistiqué
+
+════════════════════════════════════════
+PALETTE DE COULEURS
+════════════════════════════════════════
+Remplace l'ancienne palette par :
+
+:root {
+  /* Couleurs principales */
+  --rose:      #c2185b;      /* rose foncé élégant */
+  --rose-l:    #f8bbd9;      /* rose clair */
+  --rose-b:    #fce4ec;      /* rose très pâle fond */
+  --rose-g:    linear-gradient(135deg, #c2185b, #e91e8c);
+
+  /* Accents */
+  --purple:    #7b1fa2;      /* violet profond */
+  --purple-l:  #e1bee7;
+  --gold:      #f06292;      /* remplacé par rose vif */
+  
+  /* Neutres */
+  --ink:       #1a0a14;      /* noir rosé */
+  --ink2:      #5d3a4a;
+  --ink3:      #9e7a8a;
+  --paper:     #fff8fa;      /* blanc rosé très doux */
+  --card:      #ffffff;
+  --border:    #f0d6e0;
+
+  /* Sidebar */
+  --sidebar-dark: #1a0a14;
+
+  /* Utilitaires */
+  --radius:    16px;
+  --shadow:    0 4px 20px rgba(194,24,91,0.08);
+  --shadow-lg: 0 10px 40px rgba(194,24,91,0.15);
+  --transition: 0.25s cubic-bezier(.22,1,.36,1);
+}
+
+════════════════════════════════════════
+SIDEBAR — REDESIGN COMPLET
+════════════════════════════════════════
+- Fond très sombre (#1a0a14) avec texture subtile
+- Dégradé décoratif rose en haut à droite (cercle flou)
+- Avatar avec double anneau rose animé (pulse doux)
+- Nom en Playfair Display italic
+- Rôle en petit texte rose
+- Nav links avec icône + texte, hover rose doux
+- Lien actif : fond rose translucide + barre rose à gauche
+- Badge compteur rose vif
+- Barre de progression rose avec animation
+- Petit séparateur décoratif entre sections nav
+- Footer avec pill rose
+
+════════════════════════════════════════
+HERO BANNER — #accueil
+════════════════════════════════════════
+- Fond dégradé sombre (#1a0a14 → #2d0a1e)
+- Cercles décoratifs flous rose/violet en arrière-plan
+- Petit badge animé "✦ Portfolio · CRMEF 2025–2026"
+  avec bordure rose pulsée
+- Titre en Playfair Display :
+  "Salma" grand + italic rose
+  "Enseignante en devenir" sous-titre
+- Description courte, texte blanc atténué
+- Chips info avec icônes (fond rose translucide)
+- 4 KPI cards en ligne sous le hero :
+  Design carte : fond blanc, bordure rose en haut (3px),
+  nombre en grand Playfair, label petit texte
+
+════════════════════════════════════════
+EFFETS VISUELS GLOBAUX
+════════════════════════════════════════
+- Toutes les cards : border-radius 16px, 
+  shadow rose subtil, hover → translateY(-4px) 
+  + shadow plus prononcée
+- Transitions douces partout (0.25s ease)
+- Scrollbar custom rose (webkit)
+- Sélection de texte en rose pâle
+- Focus outline rose sur tous les inputs
+- Animations :
+  · Fade-in des sections (opacity + translateY)
+  · Skill bars : animation gauche→droite au chargement
+  · KPI count-up animation
+  · Avatar pulse ring
+  · Hero badge pulse
+
+════════════════════════════════════════
+SECTION CV — REDESIGN
+════════════════════════════════════════
+Grille 2 colonnes :
+
+COLONNE GAUCHE :
+- Titre section avec icône + ligne décorative rose
+- Compétences informatiques :
+  Chaque skill : label + outils en petit + barre rose
+  La barre a un dégradé rose→violet
+  Pourcentage affiché à droite
+- Compétences transversales :
+  Badges pills avec icône, fond rose pâle,
+  texte rose foncé, border rose clair
+  Affichés en flex-wrap avec gap
+- Tableau langues redesigné :
+  Header gris clair, lignes alternées rose très pâle
+  Drapeau emoji + nom + badge niveau
+  Colonnes : Langue / Oral / Écrit / Niveau CECR
+
+COLONNE DROITE :
+- Timeline verticale redesignée :
+  Ligne rose dégradée (haut→bas fade)
+  Dots roses avec anneau extérieur
+  Cards flottantes pour chaque étape :
+    · Année en badge rose
+    · Titre en gras
+    · Institution en italic
+  Dernière entrée (CRMEF) mise en valeur 
+  avec fond rose pâle + bordure rose
+- Mini-grille infos stage :
+  4 cells avec icône + label + valeur
+
+════════════════════════════════════════
+SECTION DOCUMENTS — REDESIGN
+════════════════════════════════════════
+- Barre de recherche : 
+  Fond blanc, bordure rose au focus, 
+  icône loupe rose, border-radius 50px (pill)
+- Pills de filtre : 
+  Inactif : fond blanc bordure rose clair
+  Actif : fond rose dégradé, texte blanc
+- Dossiers en grille 3 colonnes :
+  Chaque dossier : 
+    · Icône dans un carré arrondi rose pâle
+    · Nom en gras
+    · Compteur en petit
+    · Badge rose vif en haut à droite
+    · Hover : bordure rose + élévation
+    · Ouvert : fond rose très pâle + bordure rose
+- Liste fichiers :
+  Header : fond dégradé rose très pâle
+  Chaque ligne : badge coloré + info + boutons
+  Badges : PDF(rose), DOC(bleu), PPT(orange), IMG(vert)
+  Boutons action : icône seule, 30x30px, border rose hover
+- Zone drop (admin) :
+  Bordure pointillée rose, icône cloud rose,
+  hover : fond rose pâle
+
+════════════════════════════════════════
+SECTION ANALYSE RÉFLEXIVE — REDESIGN
+════════════════════════════════════════
+- Grille 2 colonnes en haut :
+  Card "Points forts" : 
+    border-top rose, tag vert, liste avec ✓ rose
+  Card "Axes d'amélioration" : 
+    border-top violet, tag orange, liste avec → violet
+- Journal réflexif pleine largeur :
+  Fond rose très pâle, bordure gauche rose 4px,
+  citation en Playfair italic
+- Tableau compétences :
+  Étoiles roses ★, tag d'évolution colorés
+  Hover sur les lignes : fond rose très pâle
+
+════════════════════════════════════════
+SECTION TICE — REDESIGN
+════════════════════════════════════════
+- 6 cards en grille 3x2 :
+  Chaque card :
+    · Icône dans bulle colorée (fond doux)
+    · Nom en gras
+    · Description courte
+    · Badge catégorie en pill rose/violet/vert
+    · Hover : border rose + élévation
+- Carte analyse pleine largeur :
+  Fond rose très pâle, icône 💡 rose
+
+════════════════════════════════════════
+SECTION CONTACT — REDESIGN
+════════════════════════════════════════
+- Grille 2 colonnes
+- Gauche : cards infos avec icône dans bulle rose
+  chaque card : hover translateX(4px)
+- Droite : formulaire card
+  Inputs avec border rose au focus + shadow rose
+  Bouton submit : dégradé rose→violet, 
+  hover : inverse le dégradé
+  Texte bouton : "Envoyer le message ✦"
+
+════════════════════════════════════════
+MODALES — REDESIGN
+════════════════════════════════════════
+Admin login modal :
+- Overlay sombre avec blur
+- Card centrée, border-radius 20px
+- Header avec 🔐 rose
+- Input password avec toggle show/hide
+- Bouton connexion rose dégradé
+- Animation : scale 0.9 → 1 à l'ouverture
+
+PDF viewer modal :
+- Overlay très sombre
+- Header avec titre + bouton DL rose + bouton fermer
+- Body : iframe PDF ou img centrée
+
+Explorateur (admin) :
+- Même style, onglets rose
+
+════════════════════════════════════════
+BARRE ADMIN (visible si connectée)
+════════════════════════════════════════
+- Fixed top, fond #1a0a14
+- Bordure bas rose 2px
+- "🔐 Mode Administration · Salma" en rose
+- Bouton reset blanc transparent
+- Bouton déconnexion rose dégradé
+- Petit shimmer animation sur la bordure
+
+════════════════════════════════════════
+TOAST NOTIFICATIONS
+════════════════════════════════════════
+- Fond #1a0a14 avec bordure gauche rose 3px
+- Icône ✓ rose
+- Animation slide-up + fade
+- Ombre rose subtile
+
+════════════════════════════════════════
+TYPOGRAPHIE
+════════════════════════════════════════
+- Titres sections : Playfair Display, 
+  avec petit ornement "✦" rose avant
+- Sous-titres : Inter 500, couleur ink3
+- Corps : Inter 400, 0.83-0.88rem
+- Eyebrow labels : Inter 700, uppercase, 
+  letter-spacing 0.1em, couleur rose
+
+════════════════════════════════════════
+SECTION PRODUCTIONS — REDESIGN
+════════════════════════════════════════
+- 3 colonnes, cards avec :
+  · Zone icône colorée en haut (80px, border-radius 12px)
+  · Tag coloré
+  · Titre + description
+  · Hover complet rose
+- Card "Ajouter" en pointillés rose
+
+════════════════════════════════════════
+SECTION RAPPORT DE STAGE — REDESIGN  
+════════════════════════════════════════
+- 4 KPI avec border-top colorée alternée
+  rose / violet / vert / or
+- Cards cliquables avec flèche → rose
+- Block établissement : 
+  fond rose très pâle, icône 🏫
+
+════════════════════════════════════════
+RESPONSIVE MOBILE
+════════════════════════════════════════
+- Sidebar devient drawer latéral
+- Burger menu button (rose) en haut à gauche
+- Overlay sombre derrière le drawer
+- Grilles passent en 1 colonne
+- Hero banner padding réduit
+- KPI row : 2x2 grid
+
+════════════════════════════════════════
+MICRO-INTERACTIONS
+════════════════════════════════════════
+- Boutons : hover scale(1.02) + shadow
+- Nav links : hover translateX(4px)
+- Cards : hover translateY(-4px)
+- Badges : hover scale(1.05)
+- Inputs : focus border rose + glow rose 
+  (box-shadow 0 0 0 3px rgba(194,24,91,0.12))
+- Pills actives : scale(1.02)
+
+════════════════════════════════════════
+CONTRAINTES
+════════════════════════════════════════
+- Garde exactement la même structure HTML et JS
+- Modifie UNIQUEMENT style.css
+- Sauf si un élément HTML manque pour le design,
+  dans ce cas ajoute-le aussi dans index.html
+- Zéro framework CSS (pas de Tailwind)
+- Compatible npx serve . -l 3000
+- Toutes les fonctions JS restent identiques

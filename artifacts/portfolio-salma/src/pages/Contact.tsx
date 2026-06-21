@@ -1,14 +1,58 @@
 import { useState } from "react";
-import { Building2, School, Map, Calendar, Send, CheckCircle } from "lucide-react";
+import { Building2, School, Map, Calendar, CheckCircle } from "lucide-react";
 
 const CONTACT_INFO = [
-  { icon: Building2, label: "Établissement de stage", value: "Lycée Hommane El Fetouaki, Rabat", color: "text-blue-600", bg: "bg-blue-50" },
-  { icon: School,    label: "Formation",               value: "CRMEF Rabat · Informatique · Secondaire Qualifiant", color: "text-indigo-600", bg: "bg-indigo-50" },
-  { icon: Map,       label: "Académie",                value: "AREF Rabat-Salé-Kénitra", color: "text-violet-600", bg: "bg-violet-50" },
-  { icon: Calendar,  label: "Année scolaire",          value: "2025–2026", color: "text-sky-600", bg: "bg-sky-50" },
+  { icon: Building2, label: "Établissement de stage", value: "Lycée Hommane El Fetouaki, Rabat" },
+  { icon: School,    label: "Formation",               value: "CRMEF Rabat · Informatique · Secondaire Qualifiant" },
+  { icon: Map,       label: "Académie",                value: "AREF Rabat-Salé-Kénitra" },
+  { icon: Calendar,  label: "Année scolaire",          value: "2025–2026" },
 ];
 
-const inputCls = "w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition-all bg-white";
+const inputStyle: React.CSSProperties = {
+  width: "100%",
+  padding: "10px 16px",
+  border: "1px solid #f0d6e0",
+  borderRadius: "12px",
+  fontSize: "0.875rem",
+  color: "#1a0a14",
+  background: "white",
+  outline: "none",
+  transition: "border-color 0.2s, box-shadow 0.2s",
+};
+
+function RoseInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <input
+      {...props}
+      style={inputStyle}
+      onFocus={e => {
+        e.currentTarget.style.borderColor = "#c2185b";
+        e.currentTarget.style.boxShadow = "0 0 0 3px rgba(194,24,91,0.12)";
+      }}
+      onBlur={e => {
+        e.currentTarget.style.borderColor = "#f0d6e0";
+        e.currentTarget.style.boxShadow = "none";
+      }}
+    />
+  );
+}
+
+function RoseTextarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return (
+    <textarea
+      {...props}
+      style={{ ...inputStyle, resize: "vertical" } as React.CSSProperties}
+      onFocus={e => {
+        e.currentTarget.style.borderColor = "#c2185b";
+        e.currentTarget.style.boxShadow = "0 0 0 3px rgba(194,24,91,0.12)";
+      }}
+      onBlur={e => {
+        e.currentTarget.style.borderColor = "#f0d6e0";
+        e.currentTarget.style.boxShadow = "none";
+      }}
+    />
+  );
+}
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
@@ -16,40 +60,65 @@ export default function Contact() {
   return (
     <div className="p-8 max-w-5xl mx-auto">
       <div className="mb-8">
-        <h2 className="font-serif text-3xl font-bold text-slate-900 mb-1">Contact</h2>
-        <p className="text-slate-500">Pour toute question ou collaboration pédagogique</p>
+        <h2 className="font-serif text-3xl font-bold mb-1" style={{ color: "#1a0a14" }}>✦ Contact</h2>
+        <p style={{ color: "#9e7a8a" }}>Pour toute question ou collaboration pédagogique</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        {/* Info */}
+        {/* Info cards */}
         <div className="lg:col-span-2 flex flex-col gap-4">
-          <h3 className="font-semibold text-slate-700 text-sm uppercase tracking-wide">Informations</h3>
-          {CONTACT_INFO.map(({ icon: Icon, label, value, color, bg }) => (
-            <div key={label} className="flex items-start gap-4 bg-white border border-slate-100 rounded-xl p-4 shadow-sm">
-              <div className={`w-10 h-10 ${bg} rounded-xl flex items-center justify-center flex-shrink-0`}>
-                <Icon size={18} className={color} />
+          <h3
+            className="font-bold text-xs uppercase tracking-widest"
+            style={{ color: "#c2185b" }}
+          >
+            ✦ Informations
+          </h3>
+          {CONTACT_INFO.map(({ icon: Icon, label, value }) => (
+            <div
+              key={label}
+              className="flex items-start gap-4 bg-white rounded-2xl p-4 transition-all duration-200 hover:translate-x-1"
+              style={{
+                border: "1px solid #f0d6e0",
+                boxShadow: "0 4px 20px rgba(194,24,91,0.05)",
+              }}
+            >
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                style={{ background: "#fce4ec" }}
+              >
+                <Icon size={18} style={{ color: "#c2185b" }} />
               </div>
               <div>
-                <p className={`text-[10px] font-bold uppercase tracking-widest mb-1 ${color}`}>{label}</p>
-                <p className="text-sm font-medium text-slate-700">{value}</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: "#c2185b" }}>{label}</p>
+                <p className="text-sm font-medium" style={{ color: "#1a0a14" }}>{value}</p>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Form */}
-        <div className="lg:col-span-3 bg-white border border-slate-100 rounded-xl p-8 shadow-sm">
-          <h3 className="font-semibold text-slate-800 text-lg mb-6">Envoyer un message</h3>
+        {/* Form card */}
+        <div
+          className="lg:col-span-3 bg-white rounded-2xl p-8"
+          style={{ border: "1px solid #f0d6e0", boxShadow: "0 4px 20px rgba(194,24,91,0.07)" }}
+        >
+          <h3 className="font-serif text-lg font-semibold mb-6" style={{ color: "#1a0a14" }}>Envoyer un message</h3>
           {sent ? (
             <div className="flex flex-col items-center justify-center gap-4 py-12 text-center">
-              <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center">
-                <CheckCircle size={36} className="text-green-500" />
+              <div
+                className="w-16 h-16 rounded-full flex items-center justify-center"
+                style={{ background: "#fce4ec" }}
+              >
+                <CheckCircle size={36} style={{ color: "#c2185b" }} />
               </div>
               <div>
-                <h4 className="font-semibold text-slate-800 text-lg mb-2">Message envoyé !</h4>
-                <p className="text-slate-500 text-sm">Merci pour votre message. Je vous répondrai dans les plus brefs délais.</p>
+                <h4 className="font-semibold text-lg mb-2" style={{ color: "#1a0a14" }}>Message envoyé !</h4>
+                <p className="text-sm" style={{ color: "#9e7a8a" }}>Merci pour votre message. Je vous répondrai dans les plus brefs délais.</p>
               </div>
-              <button onClick={() => setSent(false)} className="text-blue-600 text-sm font-semibold hover:underline">
+              <button
+                onClick={() => setSent(false)}
+                className="text-sm font-semibold hover:underline"
+                style={{ color: "#c2185b" }}
+              >
                 Envoyer un autre message
               </button>
             </div>
@@ -57,25 +126,33 @@ export default function Contact() {
             <form onSubmit={e => { e.preventDefault(); setSent(true); }} className="flex flex-col gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-slate-600 uppercase tracking-wide">Nom complet</label>
-                  <input type="text" placeholder="Votre nom" required className={inputCls} />
+                  <label className="text-xs font-bold uppercase tracking-widest" style={{ color: "#c2185b" }}>Nom complet</label>
+                  <RoseInput type="text" placeholder="Votre nom" required />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-slate-600 uppercase tracking-wide">Email</label>
-                  <input type="email" placeholder="votre@email.com" required className={inputCls} />
+                  <label className="text-xs font-bold uppercase tracking-widest" style={{ color: "#c2185b" }}>Email</label>
+                  <RoseInput type="email" placeholder="votre@email.com" required />
                 </div>
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-600 uppercase tracking-wide">Objet</label>
-                <input type="text" placeholder="Objet de votre message" className={inputCls} />
+                <label className="text-xs font-bold uppercase tracking-widest" style={{ color: "#c2185b" }}>Objet</label>
+                <RoseInput type="text" placeholder="Objet de votre message" />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-600 uppercase tracking-wide">Message</label>
-                <textarea rows={5} placeholder="Votre message…" required className={inputCls} style={{ resize: "vertical" }} />
+                <label className="text-xs font-bold uppercase tracking-widest" style={{ color: "#c2185b" }}>Message</label>
+                <RoseTextarea rows={5} placeholder="Votre message…" required />
               </div>
-              <button type="submit"
-                className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
-                <Send size={15} /> Envoyer le message
+              <button
+                type="submit"
+                className="w-full py-3 font-semibold rounded-xl text-sm text-white flex items-center justify-center gap-2 transition-all hover:scale-[1.02] hover:shadow-lg"
+                style={{
+                  background: "linear-gradient(135deg, #c2185b, #e91e8c)",
+                  boxShadow: "0 4px 16px rgba(194,24,91,0.3)",
+                }}
+                onMouseEnter={e => (e.currentTarget.style.background = "linear-gradient(135deg, #e91e8c, #c2185b)")}
+                onMouseLeave={e => (e.currentTarget.style.background = "linear-gradient(135deg, #c2185b, #e91e8c)")}
+              >
+                Envoyer le message ✦
               </button>
             </form>
           )}

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Code, BookOpen, Languages, CalendarDays, Building } from "lucide-react";
 
-function SkillBar({ label, pct, color = "bg-blue-600" }: { label: string; pct: number; color?: string }) {
+function SkillBar({ label, pct }: { label: string; pct: number }) {
   const fillRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = fillRef.current;
@@ -11,12 +11,16 @@ function SkillBar({ label, pct, color = "bg-blue-600" }: { label: string; pct: n
   }, [pct]);
   return (
     <div>
-      <div className="flex justify-between text-sm font-medium mb-1.5 text-slate-700">
+      <div className="flex justify-between text-sm font-medium mb-1.5" style={{ color: "#5d3a4a" }}>
         <span>{label}</span>
-        <span className="text-blue-600 font-semibold">{pct}%</span>
+        <span className="font-semibold" style={{ color: "#c2185b" }}>{pct}%</span>
       </div>
-      <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-        <div ref={fillRef} className={`h-full ${color} rounded-full skill-bar-fill`} style={{ width: 0 }} />
+      <div className="h-2 rounded-full overflow-hidden" style={{ background: "#fce4ec" }}>
+        <div
+          ref={fillRef}
+          className="h-full rounded-full skill-bar-fill"
+          style={{ width: 0, background: "linear-gradient(90deg, #c2185b, #e91e8c)" }}
+        />
       </div>
     </div>
   );
@@ -32,20 +36,20 @@ const TECH_SKILLS = [
 ];
 
 const PED_SKILLS = [
-  { label: "Conception de séquences", pct: 88, color: "bg-indigo-500" },
-  { label: "Gestion de classe", pct: 80, color: "bg-indigo-500" },
-  { label: "Évaluation formative", pct: 82, color: "bg-indigo-500" },
-  { label: "Intégration TICE", pct: 90, color: "bg-indigo-500" },
+  { label: "Conception de séquences", pct: 88 },
+  { label: "Gestion de classe", pct: 80 },
+  { label: "Évaluation formative", pct: 82 },
+  { label: "Intégration TICE", pct: 90 },
 ];
 
 const LANGS = [
-  { name: "Arabe", dots: 5, level: "Natif" },
-  { name: "Français", dots: 4, level: "B2" },
-  { name: "Anglais", dots: 3, level: "B1" },
+  { name: "Arabe", flag: "🇲🇦", oral: "Natif", written: "Natif", level: "C2" },
+  { name: "Français", flag: "🇫🇷", oral: "B2", written: "B2", level: "B2" },
+  { name: "Anglais", flag: "🇬🇧", oral: "B1", written: "B1", level: "B1" },
 ];
 
 const TIMELINE = [
-  { year: "2025–2026", title: "CRMEF Rabat", desc: "Formation initiale en Sciences de l'Éducation — Informatique Secondaire Qualifiant" },
+  { year: "2025–2026", title: "CRMEF Rabat", desc: "Formation initiale en Sciences de l'Éducation — Informatique Secondaire Qualifiant", highlight: true },
   { year: "2023–En cours", title: "Master 2 — Génie Logiciel & Cloud Computing", desc: "Spécialisation en architectures cloud, conteneurisation et développement logiciel avancé" },
   { year: "2022–2023", title: "Licence en Informatique", desc: "Bases théoriques et pratiques en algorithmique, programmation et réseaux" },
   { year: "2020–2022", title: "BTS — Développement des Systèmes d'Information", desc: "Développement web, bases de données et gestion des systèmes d'information" },
@@ -63,9 +67,26 @@ const STAGE_INFO = [
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ElementType; children: React.ReactNode }) {
   return (
-    <h3 className="flex items-center gap-2 text-slate-800 font-semibold text-base mb-5">
-      <Icon size={17} className="text-blue-600" /> {children}
+    <h3 className="flex items-center gap-2 font-semibold text-base mb-5" style={{ color: "#1a0a14" }}>
+      <Icon size={17} style={{ color: "#c2185b" }} />
+      <span>{children}</span>
+      <div className="flex-1 h-px ml-2" style={{ background: "linear-gradient(90deg, #f8bbd9, transparent)" }} />
     </h3>
+  );
+}
+
+function Card({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      className="rounded-2xl p-6"
+      style={{
+        background: "white",
+        border: "1px solid #f0d6e0",
+        boxShadow: "0 4px 20px rgba(194,24,91,0.05)",
+      }}
+    >
+      {children}
+    </div>
   );
 }
 
@@ -73,77 +94,137 @@ export default function CV() {
   return (
     <div className="p-8 max-w-5xl mx-auto">
       <div className="mb-8">
-        <h2 className="font-serif text-3xl font-bold text-slate-900 mb-1">CV & Parcours</h2>
-        <p className="text-slate-500">Formation académique, compétences et expériences</p>
+        <h2 className="font-serif text-3xl font-bold mb-1" style={{ color: "#1a0a14" }}>✦ CV & Parcours</h2>
+        <p style={{ color: "#9e7a8a" }}>Formation académique, compétences et expériences</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Left */}
         <div className="flex flex-col gap-8">
-          <div className="bg-white border border-slate-100 rounded-xl p-6 shadow-sm">
+          <Card>
             <SectionTitle icon={Code}>Compétences Techniques</SectionTitle>
             <div className="flex flex-col gap-4">
               {TECH_SKILLS.map(s => <SkillBar key={s.label} {...s} />)}
             </div>
-          </div>
+          </Card>
 
-          <div className="bg-white border border-slate-100 rounded-xl p-6 shadow-sm">
+          <Card>
             <SectionTitle icon={BookOpen}>Compétences Pédagogiques</SectionTitle>
             <div className="flex flex-col gap-4">
               {PED_SKILLS.map(s => <SkillBar key={s.label} {...s} />)}
             </div>
-          </div>
+          </Card>
 
-          <div className="bg-white border border-slate-100 rounded-xl p-6 shadow-sm">
+          <Card>
             <SectionTitle icon={Languages}>Langues</SectionTitle>
-            <div className="flex flex-col gap-3.5">
-              {LANGS.map(({ name, dots, level }) => (
-                <div key={name} className="flex items-center gap-3">
-                  <span className="text-sm font-medium text-slate-700 w-16">{name}</span>
-                  <div className="flex gap-1.5">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <div key={i} className={`w-2.5 h-2.5 rounded-full ${i < dots ? "bg-blue-600" : "bg-slate-200"}`} />
-                    ))}
-                  </div>
-                  <span className="text-xs text-slate-500 font-medium">{level}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr style={{ background: "#fce4ec" }}>
+                  <th className="text-left px-3 py-2 rounded-tl-lg text-xs font-bold uppercase tracking-wide" style={{ color: "#c2185b" }}>Langue</th>
+                  <th className="px-3 py-2 text-xs font-bold uppercase tracking-wide text-center" style={{ color: "#c2185b" }}>Oral</th>
+                  <th className="px-3 py-2 text-xs font-bold uppercase tracking-wide text-center" style={{ color: "#c2185b" }}>Écrit</th>
+                  <th className="px-3 py-2 rounded-tr-lg text-xs font-bold uppercase tracking-wide text-center" style={{ color: "#c2185b" }}>CECR</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LANGS.map(({ name, flag, oral, written, level }, i) => (
+                  <tr
+                    key={name}
+                    className="border-b last:border-0"
+                    style={{
+                      borderColor: "#f0d6e0",
+                      background: i % 2 === 1 ? "#fff8fa" : "white",
+                    }}
+                  >
+                    <td className="px-3 py-2.5 font-medium" style={{ color: "#1a0a14" }}>
+                      <span className="mr-2">{flag}</span>{name}
+                    </td>
+                    <td className="px-3 py-2.5 text-center text-xs" style={{ color: "#9e7a8a" }}>{oral}</td>
+                    <td className="px-3 py-2.5 text-center text-xs" style={{ color: "#9e7a8a" }}>{written}</td>
+                    <td className="px-3 py-2.5 text-center">
+                      <span
+                        className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold"
+                        style={{ background: "#fce4ec", color: "#c2185b" }}
+                      >
+                        {level}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
         </div>
 
         {/* Right */}
         <div className="flex flex-col gap-8">
-          <div className="bg-white border border-slate-100 rounded-xl p-6 shadow-sm">
+          <Card>
             <SectionTitle icon={CalendarDays}>Parcours Académique</SectionTitle>
             <div className="relative pl-6">
-              <div className="absolute left-[5px] top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-600 to-blue-100" />
-              {TIMELINE.map(({ year, title, desc }, i) => (
-                <div key={year} className={i < TIMELINE.length - 1 ? "pb-7" : ""}>
+              {/* Gradient vertical line */}
+              <div
+                className="absolute left-[5px] top-0 bottom-0 w-0.5"
+                style={{ background: "linear-gradient(to bottom, #c2185b, rgba(194,24,91,0.1))" }}
+              />
+              {TIMELINE.map(({ year, title, desc, highlight }, i) => (
+                <div
+                  key={year}
+                  className={`relative ${i < TIMELINE.length - 1 ? "pb-7" : ""}`}
+                >
+                  {/* Dot */}
                   <div className="absolute -left-[22px] mt-0.5">
                     <div className="relative">
-                      <div className="w-3 h-3 rounded-full bg-blue-600 ring-4 ring-blue-50" />
+                      <div
+                        className="w-3 h-3 rounded-full"
+                        style={{
+                          background: "#c2185b",
+                          boxShadow: "0 0 0 4px rgba(194,24,91,0.15)",
+                        }}
+                      />
                     </div>
                   </div>
-                  <div className="text-[10px] font-bold text-blue-600 uppercase tracking-wider mb-0.5">{year}</div>
-                  <h4 className="text-sm font-semibold text-slate-800 mb-1">{title}</h4>
-                  <p className="text-xs text-slate-500 leading-relaxed">{desc}</p>
+                  {/* Content */}
+                  <div
+                    className={`rounded-xl p-3 -ml-1 ${highlight ? "border" : ""}`}
+                    style={highlight ? {
+                      background: "#fce4ec",
+                      borderColor: "#f8bbd9",
+                    } : {}}
+                  >
+                    <span
+                      className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1"
+                      style={{ background: "rgba(194,24,91,0.12)", color: "#c2185b" }}
+                    >
+                      {year}
+                    </span>
+                    <h4 className="text-sm font-semibold mb-0.5" style={{ color: "#1a0a14" }}>{title}</h4>
+                    <p className="text-xs leading-relaxed" style={{ color: "#9e7a8a" }}>{desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
-          </div>
+          </Card>
 
-          <div className="bg-white border border-slate-100 rounded-xl p-6 shadow-sm">
+          <Card>
             <SectionTitle icon={Building}>Informations de Stage</SectionTitle>
             <div className="grid grid-cols-2 gap-3">
               {STAGE_INFO.map(([label, val]) => (
-                <div key={label} className="bg-slate-50 border border-slate-100 rounded-lg px-4 py-3">
-                  <div className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-1">{label}</div>
-                  <div className="text-sm font-medium text-slate-800">{val}</div>
+                <div
+                  key={label}
+                  className="rounded-xl px-4 py-3"
+                  style={{ background: "#fce4ec", border: "1px solid #f8bbd9" }}
+                >
+                  <div
+                    className="text-[10px] font-bold uppercase tracking-widest mb-1"
+                    style={{ color: "#c2185b" }}
+                  >
+                    {label}
+                  </div>
+                  <div className="text-sm font-medium" style={{ color: "#1a0a14" }}>{val}</div>
                 </div>
               ))}
             </div>
-          </div>
+          </Card>
         </div>
       </div>
     </div>
